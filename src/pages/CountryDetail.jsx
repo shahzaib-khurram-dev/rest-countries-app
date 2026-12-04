@@ -43,6 +43,7 @@ export default function CountryDetail() {
                 { headers: { 'Authorization': `Bearer ${apiKey}` } }
             ).then(res => res.json())
                 .then(({ data: { objects: { 0: obj } } }) => populateCountrydata(obj))
+                .catch(err => console.log(err))
             : populateCountrydata(state)
     }, [country])
 
@@ -62,8 +63,7 @@ export default function CountryDetail() {
                         </p>
                         <p>
                             <b>
-                                Population:
-                            </b>
+                                Population: </b>
                             <span className="population">{countryData.population.toLocaleString('en-IN')}</span>
                         </p>
                         <p>
@@ -92,9 +92,9 @@ export default function CountryDetail() {
                         </p>
                     </div>
                     <div className="border-countries">
-                        <b>Border Countries:&nbsp;
+                        <b>Border Countries:&nbsp;</b>
                             {countryData.borders?.map(border => <Link to={`/${border}`} key={border}>{border}</Link>)}
-                        </b>&nbsp;
+
                     </div>
                 </div>
             </div>
